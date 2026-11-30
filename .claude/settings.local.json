@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($p='C:\\\\workspace_New\\\\PlaywrightWithTypescript'; Remove-Item \"$p\\\\utils\\\\commonutils.ts\",\"$p\\\\tests\\\\temp-test.spec.ts\" -Confirm:$false; Get-ChildItem \"$p\\\\utils\",\"$p\\\\tests\" | Select-Object Name)"
+    ]
+  }
+}
