@@ -1,40 +1,37 @@
-import {expect} from '@playwright/test'
+import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
+import { LoginPage } from '../pages/LoginPage';
 
-const {Given, When, Then} = createBdd();
+const { Given, When, Then } = createBdd();
 
-Given('I am on the login page', async ({page}) => {
-  page.goto('https://ecommerce-playground.lambdatest.io/');
-  const altTextLogo = page.getByAltText('LambdaTest Playground');
-  expect (altTextLogo).toBeVisible();
+Given('I am on the login page', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.open();
+  await expect(loginPage.logo).toBeVisible();
 });
 
-When('I log in as a registered customer', async ({page}) => {
-
-  // Step: When I log in as a registered customer
-  // From: tests\ui-tests\feature\login.feature:12:5
+When('I log in as a registered customer', async ({ page }) => {
+  const email = process.env.USER_EMAIL;
+  const password = process.env.USER_PASSWORD;
+  if (!email || !password) {
+    throw new Error('Set USER_EMAIL and USER_PASSWORD to run the valid-login scenario');
+  }
+  await new LoginPage(page).login(email, password);
 });
 
-Then('I should see the My Account page', async ({page}) => {
-  
-
+When('I log in with email {string} and password {string}', async ({ page }, emailAddress: string, password: string) => {
+  await new LoginPage(page).login(emailAddress, password);
 });
 
-When('I log in with email {string} and password {string}', async ({page}, emailAddress : string, password : string) => {
- await   page.getByRole('button', {name: 'My account'}).hover();
-  await  page.getByRole('link', {name:'Login'}).click();
-  await page.getByPlaceholder('E-Mail Address').fill(emailAddress);
- await page.getByPlaceholder('Password').fill(password);
-  await page.getByRole('button', {name: 'Login'}).click();
-  expect (page.getByText('Warning: No match for E-Mail')).toBeVisible()
+Then('I should see the My Account page', async ({ page }) => {
+  await expect(page).toHaveURL(/route=account\/account/);
+  await expect(new LoginPage(page).myAccountHeading).toBeVisible();
 });
 
-Then('I should see the login error {string}', async ({page}, arg) => {
-  // Step: Then I should see the login error "Warning: No match for E-Mail Address and/or Password."
-  // From: tests\ui-tests\feature\login.feature:18:5
+Then('I should see the login error {string}', async ({ page }, error: string) => {
+  await expect(new LoginPage(page).errorAlert).toContainText(error);
 });
 
-Then('I should remain on the login page', async ({page}) => {
-  // Step: And I should remain on the login page
-  // From: tests\ui-tests\feature\login.feature:19:5
+Then('I should remain on the login page', async ({ page }) => {
+  await expect(page).toHaveURL(/route=account\/login/);
 });
