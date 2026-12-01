@@ -9,7 +9,7 @@ Feature: Customer login
 
   @smoke @positive
   Scenario: Registered customer logs in with valid credentials
-    When I log in as a registered customer
+    When I log in with email "<email>" and password "<password>"
     Then I should see the My Account page
 
   @negative
