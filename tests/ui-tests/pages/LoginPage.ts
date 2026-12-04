@@ -1,9 +1,10 @@
 import { Locator, Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
 const DEFAULT_BASE_URL = 'https://ecommerce-playground.lambdatest.io/';
 
-export class LoginPage {
-    readonly page: Page;
+export class LoginPage extends BasePage{
+   // readonly page: Page;  BasePage inherited
     readonly logo: Locator;
     readonly myAccountMenu: Locator;
     readonly loginLink: Locator;
@@ -14,7 +15,8 @@ export class LoginPage {
     readonly myAccountHeading: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
+       // this.page = page ; BasePage inherited
         this.logo = page.getByAltText('LambdaTest Playground');
         this.myAccountMenu = page.getByRole('button', { name: 'My account' });
         this.loginLink = page.getByRole('link', { name: 'Login' });
