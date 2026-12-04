@@ -18,7 +18,9 @@ export class LoginPage extends BasePage {
     super(page);
     // this.page = page ; BasePage inherited
     this.logo = page.getByAltText('LambdaTest Playground');
-    this.myAccountMenu = page.getByRole('button', { name: 'My account' });
+    this.myAccountMenu = page
+      .getByRole('navigation')
+      .getByRole('link', { name: 'My account' });
     this.loginLink = page.getByRole('link', { name: 'Login' });
     this.emailInput = page.getByPlaceholder('E-Mail Address');
     this.passwordInput = page.getByPlaceholder('Password');

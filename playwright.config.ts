@@ -4,6 +4,7 @@ import { defineBddConfig } from 'playwright-bdd';
 const testDir = defineBddConfig({
   features: 'tests/ui-tests/feature/',
   steps: 'tests/ui-tests/steps/',
+  importTestFrom: 'tests/ui-tests/fixture/POMFixtures.ts',
 });
 
 /**
@@ -16,7 +17,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 4 : undefined,
-  reporter: [['html', { open: process.env.CI ? 'never' : 'on-failure' }]],
+  reporter: [['allure-playwright'],['html', { open: process.env.CI ? 'never' : 'on-failure' }]],
 
   use: {
     baseURL: process.env.BASE_URL,
