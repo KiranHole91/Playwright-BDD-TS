@@ -1,5 +1,3 @@
 {
-    "cucumberautocomplete.steps": [
-        "tests/ui-tests/steps/**.steps.ts"
-    ]
+  "cucumberautocomplete.steps": ["tests/ui-tests/steps/**.steps.ts"]
 }

@@ -7,8 +7,13 @@ import path from 'path';
  * Variables already set in the shell or CI take precedence.
  * https://github.com/motdotla/dotenv
  */
-dotenv.config({ path: path.resolve(__dirname, 'env-files', `.env.${process.env.ENV ?? 'dev'}`) });
-
+dotenv.config({
+  path: path.resolve(
+    __dirname,
+    'env-files',
+    `.env.${process.env.ENV ?? 'dev'}`
+  ),
+});
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -31,8 +36,8 @@ export default defineConfig({
     baseURL: process.env.BASE_URL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-   screenshot: 'only-on-failure',
-   video:'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
     trace: 'retain-on-failure',
   },
 

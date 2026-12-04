@@ -1,30 +1,27 @@
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
 
-
 const testDir = defineBddConfig({
-    features : 'tests/ui-tests/feature/',
-    steps : 'tests/ui-tests/steps/'
-}); 
-
+  features: 'tests/ui-tests/feature/',
+  steps: 'tests/ui-tests/steps/',
+});
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir,  // instead of testDir: './tests use defineBddConfig'
+  testDir, // instead of testDir: './tests use defineBddConfig'
 
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 4 : undefined,
   reporter: [['html', { open: process.env.CI ? 'never' : 'on-failure' }]],
- 
+
   use: {
-    
     baseURL: process.env.BASE_URL,
-   screenshot: 'only-on-failure',
-   video:'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
     trace: 'on-first-retry',
   },
 
@@ -54,6 +51,5 @@ export default defineConfig({
     //   name: 'Mobile Safari',
     //   use: { ...devices['iPhone 12'] },
     // },
-  ]
- 
+  ],
 });
